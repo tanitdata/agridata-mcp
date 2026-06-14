@@ -161,16 +161,20 @@ If you use tanitdata in your research, please cite both the software and the dat
 
 ### Software
 
+A technical report describing the system is archived on Zenodo with a DOI:
+
+> Gasmi, T. (2026). *agridata-mcp: A Local MCP Server for Conversational Access to Tunisia's Agricultural Open Data* (1.0). Zenodo. https://doi.org/10.5281/zenodo.20689573
+
 ```bibtex
-@software{tanitdata2026,
-  title     = {tanitdata: Domain-Adapted MCP Server for Tunisia's
-               Agricultural Open Data},
+@misc{gasmi2026agridatamcp,
+  title     = {agridata-mcp: A Local MCP Server for Conversational
+               Access to Tunisia's Agricultural Open Data},
   author    = {Gasmi, Tarek},
   year      = {2026},
-  url       = {https://github.com/tanitdata/agridata-mcp},
-  note      = {MCP server providing AI-mediated access to
-               catalog.agridata.tn with semantic layer for
-               vocabulary bridging}
+  version   = {1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.20689573},
+  url       = {https://doi.org/10.5281/zenodo.20689573}
 }
 ```
 
