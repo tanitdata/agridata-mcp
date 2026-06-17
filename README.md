@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="tanitdata_logo.png" alt="tanitdata" height="140">
-</p>
-
-# tanitdata
+# agridata-mcp
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -10,19 +6,21 @@
 
 An AI-powered [MCP](https://modelcontextprotocol.io) server that turns Tunisia's agricultural open data portal ([agridata.tn](https://catalog.agridata.tn)) into a conversational data source. [MCP](https://modelcontextprotocol.io) (Model Context Protocol) lets AI assistants call external tools — connect your AI client and start asking questions in natural language.
 
-The portal covers climate, crops, fisheries, water resources, livestock, prices, trade, and more. tanitdata handles querying structured DataStore tables and bibliographic catalogs so researchers can access both through conversation.
+The portal covers climate, crops, fisheries, water resources, livestock, prices, trade, and more. agridata-mcp handles querying structured DataStore tables and bibliographic catalogs so researchers can access both through conversation.
 
 Built for researchers, data scientists, agricultural policy analysts, and journalists covering food security in Tunisia and North Africa.
 
-![tanitdata in ChatGPT answering a per-delegation cereal yield question for Kairouan](docs/screenshots/example-kairouan-yields.png)
+> agridata-mcp is distributed as the `tanitdata` Python package (the installed command and module are named `tanitdata`); the project is published by the tanitdata studio.
 
-*Example: tanitdata returning a per-delegation rainfed-vs-irrigated cereal yield breakdown for the 2022/2023 campaign in Kairouan, sourced from CRDA Kairouan via catalog.agridata.tn.*
+![agridata-mcp in ChatGPT answering a per-delegation cereal yield question for Kairouan](docs/screenshots/example-kairouan-yields.png)
+
+*Example: agridata-mcp returning a per-delegation rainfed-vs-irrigated cereal yield breakdown for the 2022/2023 campaign in Kairouan, sourced from CRDA Kairouan via catalog.agridata.tn.*
 
 ---
 
 ## Getting Started
 
-tanitdata runs locally as a stdio MCP server. Clone the repo, install dependencies, and point your MCP client at the local process.
+agridata-mcp runs locally as a stdio MCP server. Clone the repo, install dependencies, and point your MCP client at the local process.
 
 ### Prerequisites
 
@@ -45,9 +43,9 @@ Add to your config (`%APPDATA%\Claude\claude_desktop_config.json` on Windows, `~
 ```json
 {
   "mcpServers": {
-    "tanitdata": {
+    "agridata-mcp": {
       "command": "uv",
-      "args": ["run", "--directory", "/path/to/tanitdata", "tanitdata"]
+      "args": ["run", "--directory", "/path/to/agridata-mcp", "tanitdata"]
     }
   }
 }
@@ -70,8 +68,8 @@ uv run pytest tests/
 ## Docker
 
 ```bash
-docker build -t tanitdata .
-docker run -p 8000:8000 tanitdata
+docker build -t agridata-mcp .
+docker run -p 8000:8000 agridata-mcp
 ```
 
 The container runs in `streamable-http` mode on port 8000. Health check at `/health`, MCP endpoint at `/mcp`.
@@ -157,7 +155,7 @@ Contributions are welcome.
 
 ## Citation
 
-If you use tanitdata in your research, please cite both the software and the data source.
+If you use agridata-mcp in your research, please cite both the software and the data source.
 
 ### Software
 
@@ -180,7 +178,7 @@ A technical report describing the system is archived on Zenodo with a DOI:
 
 ### Data
 
-Data served by tanitdata originates from catalog.agridata.tn, operated by the Tunisian Ministry of Agriculture, Water Resources and Fisheries, under the Licence Nationale de Données Publiques Ouvertes (Décret 2021-3, Article 11). Per-dataset attribution is included in every tool response (organization name, dataset title, portal URL). When publishing results, cite the originating portal:
+Data served by agridata-mcp originates from catalog.agridata.tn, operated by the Tunisian Ministry of Agriculture, Water Resources and Fisheries, under the Licence Nationale de Données Publiques Ouvertes (Décret 2021-3, Article 11). Per-dataset attribution is included in every tool response (organization name, dataset title, portal URL). When publishing results, cite the originating portal:
 
 ```bibtex
 @misc{agridata_tn,
@@ -191,7 +189,7 @@ Data served by tanitdata originates from catalog.agridata.tn, operated by the Tu
   url          = {https://catalog.agridata.tn},
   note         = {Licensed under Licence Nationale de Données
                   Publiques Ouvertes (Décret 2021-3). Data accessed
-                  via tanitdata MCP server. Users must cite the
+                  via the agridata-mcp server. Users must cite the
                   originating organization for each dataset used.}
 }
 ```
